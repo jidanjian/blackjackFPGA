@@ -1,5 +1,5 @@
 `timescale 1ns / 1ps
-
+//pull the cards base on the dealer in black jack only track total card value
 module dealer_logic(
     input logic CLK,
     input logic nRST,
@@ -12,7 +12,7 @@ module dealer_logic(
     output logic displayReady,
     output logic finished
 );
-
+//6 state for every step the dealer can go through
     typedef enum logic [3:0] {
         IDLE,
         STARTCARDONE,
@@ -24,17 +24,16 @@ module dealer_logic(
     
     state_t state, next_state;
     
-    // Datapath registers and next-value signals
+    // Create signal for the next values
     logic [7:0] currentValue, next_currentValue;
     logic haveAce, next_haveAce;
     logic [7:0] aceValue;
 
-    // Ace calculation helper
+    //Added total value that inclue the ace
     assign aceValue = currentValue + (haveAce ? 8'd10 : 8'd0);
 
     // Next-state combinational logic
     always_comb begin : input_logic
-        next_state = state;
         casez(state)
             IDLE: begin
                 if (start) next_state = STARTCARDONE;
