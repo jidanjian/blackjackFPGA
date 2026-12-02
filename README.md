@@ -2,7 +2,7 @@
 make blackjack work on an amd urbana
 
 
-#cardSelecter
+# cardSelecter
 input:clock(clk)
 output:weighted card value from 1-10(q), if the card is an ace(isAce)
 
