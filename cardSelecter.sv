@@ -1,8 +1,7 @@
 `timescale 1ns / 1ps
 
-// Pseudo-random blackjack card value generator.
-//   q     = card value 1..10  (Ace = 1, 2..9 = face value, 10/J/Q/K = 10)
-//   isAce = 1 when the card is an Ace (so you can count it as 1 or 11)
+//generate a weighted random number from 1-10
+//output the value of the card and if the card is an ACE
 module card_lfsr (
     input  logic       clk,
     input  logic       rst,
@@ -10,31 +9,32 @@ module card_lfsr (
     output logic       isAce    // 1 if the card is an Ace
 );
 
-    // 16-bit register holding the LFSR state. Must never be all zeros.
-    logic [15:0] state = 16'h0001;     // same seed as reset, so power-up == reset
+    // 16 bits LSFR for random bumber generation
+    logic [15:0] state = 16'h0001;//when power up use the start seed
     logic        feedback;
-    logic [3:0]  rank;                 // 0..12  (0=A, 1..8 = 2..9, 9..12 = 10,J,Q,K)
+    logic [3:0]  rank;//the random card's value
 
+
+    //the initial value is only reseted during a power up
     always_ff @(posedge clk) begin
-        if (rst) state <= 16'h0001;
-        else begin
-            assign feedback = state[15] ^ state[14] ^ state[12] ^ state[3]; // Maximal-length taps for 16 bits (16,15,13,4): visits all 65535 non-zero states.
-            state <= {state[14:0], feedback};   // shift left, feedback enters at bit 0'
-        end
+        //create a peusdo random number in the LSFT
+        assign feedback = state[15] ^ state[14] ^ state[12] ^ state[3];
+        state <= {state[14:0], feedback};
     end
 
-    // Turn the random number into one of 13 ranks
+   //get the value of the face of the card
+    //13 different card can be drawn
     assign rank = state % 13;
 
-    // Turn the rank into a blackjack value
+    //turn the card into value
     always_comb begin
-        if (rank == 0) begin            // Ace
+        if (rank == 0) begin//ACE
             q     = 8'd1;
             isAce = 1'b1;
-        end else if (rank <= 8) begin   // 2..9
+        end else if (rank <= 8) begin//card 2-9
             q     = rank + 8'd1;
             isAce = 1'b0;
-        end else begin                  // 10, J, Q, K
+        end else begin//10 and J,Q,K are all 10
             q     = 8'd10;
             isAce = 1'b0;
         end
