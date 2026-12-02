@@ -4,7 +4,6 @@
 //output the value of the card and if the card is an ACE
 module card_lfsr (
     input  logic       clk,
-    input  logic       rst,
     output logic [7:0] q,       // the value of the card
     output logic       isAce    // 1 if the card is an Ace
 );
