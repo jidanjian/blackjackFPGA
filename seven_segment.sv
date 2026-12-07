@@ -17,11 +17,11 @@ module seven_segment (
   logic [3:0] digit;
   
   always_comb begin
-    if count[17] == 1'b0 begin
+    if (count[17] == 1'b0) begin
       an = 4'b1110;
       digit = ones;
     end else begin
-      an = 4'b1101
+      an = 4'b1101;
       digit = tens;
     end
   end
