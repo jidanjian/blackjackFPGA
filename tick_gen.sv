@@ -9,7 +9,7 @@ module tick_gen (
 
     logic [16:0] count;
 
-    always_ff @(posedge clk) begin
+    always_ff @(posedge clk or negedge nRST) begin
         if (!nRST) begin
             count <= 0;
             tick_1khz <= 0;
