@@ -7,7 +7,7 @@ module seven_segment (
   
   logic [3:0] tens, ones;
   assign tens = num / 10;
-  assign ones = ones % 10;
+  assign ones = num % 10;
   
   // Need a clock divider because you can only control one digit of a group of four seven segments at a time, so you have to switch between the digit you control. The time to switch can't be the clock cycle as that is way too fast and would cause issues. 
   logic [17:0] count = '0;
