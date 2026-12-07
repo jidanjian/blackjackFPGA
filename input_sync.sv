@@ -3,7 +3,7 @@
 
 module input_sync (
     input  logic clk,
-    input  logic rst,
+    input  logic nRST,
     input  logic tick_1khz,
     input  logic hit_btn,
     input  logic stand_btn,
@@ -21,7 +21,7 @@ module input_sync (
 
     
     always_ff @(posedge clk) begin
-        if (rst) begin
+        if (!nRST) begin
             hit_ff1 <= 0;
             hit_ff2 <= 0;
             stand_ff1 <= 0;
@@ -38,7 +38,7 @@ module input_sync (
 
     
     always_ff @(posedge clk) begin
-        if (rst) begin
+        if (!nRST) begin
             hit_stable <= 0;
             stand_stable <= 0;
 
