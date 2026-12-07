@@ -47,7 +47,7 @@ module dealer_logic(
     assign handValue = softValid ? softTotal[4:0] : total;
 
     // Next-state logic
-    always_comb begin : next_state_logic
+    always_comb begin
         next_state = state;
         case (state)
             IDLE:  if (dealerTurn) next_state = CHECK;
@@ -62,7 +62,7 @@ module dealer_logic(
     end
 
     // Registers
-    always_ff @(posedge CLK or negedge nRST) begin : registers
+    always_ff @(posedge CLK or negedge nRST) begin
         if (!nRST) begin
             state    <= IDLE;
             total    <= '0;
@@ -76,8 +76,8 @@ module dealer_logic(
         end
     end
 
-    // Datapath next values
-    always_comb begin : datapath
+    
+    always_comb begin
         next_total   = total;
         next_haveAce = haveAce;
 
