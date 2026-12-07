@@ -29,7 +29,7 @@ module dealer_logic(
     logic drawPrev, drawPulse;
     assign drawPulse = readyToDraw & ~drawPrev;
 
-    // Hand value: count one ace as 11 if that doesn't bust.
+    // Hand value: count one ace as 11 if it doesnt bust
     logic [5:0] softTotal;
     logic softValid;
     logic [4:0] handValue;
