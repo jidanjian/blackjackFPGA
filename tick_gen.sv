@@ -3,14 +3,14 @@
 
 module tick_gen (
     input  logic clk,
-    input  logic rst,
+    input  logic nRST,
     output logic tick_1khz
 );
 
     logic [16:0] count;
 
     always_ff @(posedge clk) begin
-        if (rst) begin
+        if (!nRST) begin
             count <= 0;
             tick_1khz <= 0;
         end
