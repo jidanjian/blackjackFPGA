@@ -13,11 +13,9 @@ module card_lfsr (
     logic        feedback;
     logic [3:0]  rank;//the random card's value
 
-
-    //the initial value is only reseted during a power up
+    assign feedback = state[15] ^ state[14] ^ state[12] ^ state[3];
+    
     always_ff @(posedge clk) begin
-        //create a peusdo random number in the LSFT
-        assign feedback = state[15] ^ state[14] ^ state[12] ^ state[3];
         state <= {state[14:0], feedback};
     end
 
