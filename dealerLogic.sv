@@ -1,3 +1,4 @@
+/*
 `timescale 1ns / 1ps
 //pull the cards base on the dealer in black jack only track total card value
 module dealer_logic(
@@ -126,3 +127,5 @@ module dealer_logic(
     end
 
 endmodule
+
+*/
