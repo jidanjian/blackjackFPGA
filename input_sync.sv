@@ -20,7 +20,7 @@ module input_sync (
     logic [2:0] stand_count;
 
     
-    always_ff @(posedge clk) begin
+    always_ff @(posedge clk or negedge nRST) begin
         if (!nRST) begin
             hit_ff1 <= 0;
             hit_ff2 <= 0;
@@ -37,7 +37,7 @@ module input_sync (
     end
 
     
-    always_ff @(posedge clk) begin
+    always_ff @(posedge clk or negedge nRST) begin
         if (!nRST) begin
             hit_stable <= 0;
             stand_stable <= 0;
